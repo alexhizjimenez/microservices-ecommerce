@@ -1,0 +1,30 @@
+# IntelliJ IDEA / Eclipse / VS Code
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project/
+.classpath/
+.factorypath
+
+# Build / Output directories
+**/target/
+**/build/
+**/out/
+
+# Log files
+*.log
+logs/
+
+# Operating System files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
