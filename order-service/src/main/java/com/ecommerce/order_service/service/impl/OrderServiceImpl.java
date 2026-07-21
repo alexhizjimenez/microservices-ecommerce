@@ -10,6 +10,8 @@ import com.ecommerce.order_service.service.OrderService;
 import com.ecommerce.order_service.service.client.InventoryClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,20 +21,25 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@RefreshScope
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
     private final OrderMapper orderMapper;
     //    private final WebClient.Builder webClientBuilder;
     private final InventoryClient inventoryClient;
+    @Value("${order.enabled:true}")
+    private boolean orderEnabled;
 
 
     @Override
     public OrderResponse placeOrder(OrderRequest orderRequest) {
+        if(!orderEnabled){
+            log.warn("Order service is not enabled");
+            throw new RuntimeException("Lo siento el servcio de orden no esta disponible");
+        }
         log.info("Colocando nuevo pedido");
-        log.info(orderRequest.toString());
         Order order = orderMapper.toOrder(orderRequest);
-        log.info(order.toString());
         for(var item : order.getItems()) {
             String sku = item.getSku();
             Integer quantity = item.getQuantity();
